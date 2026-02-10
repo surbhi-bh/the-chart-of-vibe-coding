@@ -6,27 +6,67 @@
     <title>Vibe Check - Seven Stages of Visualising Data</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <style>
+        @font-face {
+            font-family: Awesome Serif;
+            src: url(/fonts/AwesomeSerif-VF.ttf) format("truetype");
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            position: fixed;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             background: white;
             color: #333;
-            overflow: hidden;
-            height: 100vh;
         }
 
         .container {
             display: flex;
             flex-direction: column;
-            height: 100vh;
+            height: 125vh;
+            min-height: 125vh;
+            max-height: 125vh;
+            transform: scale(0.8);
+            transform-origin: top left;
+            width: 125%;
+            overflow: hidden;
+        }
+
+        @media (min-width: 1920px) {
+            .container {
+                transform: scale(0.75);
+                width: 133.33%;
+                height: 133.33vh;
+                min-height: 133.33vh;
+                max-height: 133.33vh;
+            }
+        }
+
+        @media (max-width: 1366px) {
+            .container {
+                transform: scale(0.85);
+                width: 117.65%;
+                height: 117.65vh;
+                min-height: 117.65vh;
+                max-height: 117.65vh;
+            }
         }
 
         .header {
@@ -46,15 +86,19 @@
         }
 
         .header-left h1 {
-            font-size: 1.3rem;
-            font-weight: 600;
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
             color: #333;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .header-left h2 {
-            font-size: 0.95rem;
-            font-weight: 400;
-            color: #666;
+            font-family: 'Merriweather', serif;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #888;
         }
 
         .header-right {
@@ -64,28 +108,29 @@
         }
 
         .download-btn {
-            padding: 10px 24px;
-            background: white;
-            color: #333;
-            border: 2px solid #d0d0d0;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
+            padding: 12px 28px;
+            background: transparent;
+            color: #ff6b35;
+            border: none;
+            border-bottom: 3px solid #ff6b35;
+            border-radius: 0;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            transition: all 0.15s ease;
+            font-family: 'Merriweather', serif;
+            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
         .download-btn:hover {
-            border-color: #4a90e2;
-            color: #4a90e2;
-            box-shadow: 0 2px 6px rgba(74, 144, 226, 0.15);
+            color: #ff8a5b;
+            border-bottom-color: #ff8a5b;
+            padding-bottom: 14px;
+            transform: scale(0.98);
         }
 
         .download-btn:active {
-            transform: scale(0.98);
-            box-shadow: 0 1px 3px rgba(74, 144, 226, 0.2);
+            transform: scale(0.96);
         }
 
         .logo {
@@ -94,174 +139,333 @@
             object-fit: contain;
         }
 
-        .header-right p {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #666;
-            white-space: nowrap;
-        }
-
         .main-content {
             display: flex;
             flex: 1;
             min-height: 0;
-            gap: 20px;
+            gap: 30px;
             padding: 15px 40px;
             overflow: hidden;
         }
 
-        .emoji-panel {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            padding: 0;
-            width: 130px;
-            flex-shrink: 0;
+        .right-panel {
             display: flex;
             flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .emoji-panel-header {
-            padding: 10px 8px 8px 8px;
-            flex-shrink: 0;
-        }
-
-        .emoji-list {
-            padding: 0 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            gap: 15px;
+            flex: 0 0 calc(32% - 30px);
             overflow-y: auto;
-            flex: 1;
-            max-height: calc(100vh - 400px);
+            overflow-x: hidden;
         }
 
-        .emoji-list::-webkit-scrollbar {
-            width: 6px;
+        .right-panel::-webkit-scrollbar {
+            width: 8px;
         }
 
-        .emoji-list::-webkit-scrollbar-track {
+        .right-panel::-webkit-scrollbar-track {
             background: transparent;
-            border-radius: 3px;
         }
 
-        .emoji-list::-webkit-scrollbar-thumb {
-            background: transparent;
-            border-radius: 3px;
-        }
-
-        .emoji-list:hover::-webkit-scrollbar-thumb {
+        .right-panel::-webkit-scrollbar-thumb {
             background: #c0c0c0;
+            border-radius: 4px;
         }
 
-        .emoji-list::-webkit-scrollbar-thumb:hover {
+        .right-panel::-webkit-scrollbar-thumb:hover {
             background: #a0a0a0;
         }
 
-        .emoji-panel h3 {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #333;
-            text-align: center;
-            margin-bottom: 5px;
-        }
-
-        .emoji-panel .instructions {
-            font-size: 0.6rem;
-            color: #666;
-            text-align: center;
-            margin-bottom: 8px;
-            line-height: 1.3;
-        }
-
-        .add-vibe-section {
-            padding: 12px 8px;
-            border-top: 1px solid #e0e0e0;
+        .panel-section {
             background: white;
-            flex-shrink: 0;
-        }
-
-        .add-vibe-section h4 {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-
-        .add-vibe-section input {
-            width: 100%;
-            padding: 6px 8px;
-            margin-bottom: 6px;
-            border: 1px solid #d0d0d0;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .add-vibe-section input::placeholder {
-            color: #999;
-        }
-
-        .add-vibe-btn {
-            width: 100%;
-            padding: 8px;
-            background: #4a90e2;
-            color: white;
             border: none;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 500;
+            border-radius: 0;
+            padding: 15px 0;
+        }
+
+        .panel-section h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            text-align: left;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .paper-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .paper-option {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 2px solid #d0d0d0;
+            border-radius: 6px;
             cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            position: relative;
         }
 
-        .add-vibe-btn:hover {
-            background: #357abd;
+        .paper-option.active {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.25);
         }
 
-        .emoji-item {
-            cursor: grab;
+        .paper-option:hover {
+            transform: scale(1.05);
+            border-color: #ff8a5b;
+        }
+
+        .paper-plain {
             background: white;
-            border: none;
-            padding: 5px 4px;
+        }
+
+        .paper-dotted {
+            background:
+                radial-gradient(circle, #d0d0d0 1px, transparent 1px);
+            background-size: 8px 8px;
+            background-color: white;
+        }
+
+        .paper-grid {
+            background:
+                linear-gradient(to right, #e8e8e8 1px, transparent 1px),
+                linear-gradient(to bottom, #e8e8e8 1px, transparent 1px);
+            background-size: 10px 10px;
+            background-color: white;
+        }
+
+        .paper-hearts {
+            background: white;
+            background-image:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent calc(100% / 11 - 1px),
+                    #bbdefb calc(100% / 11 - 1px),
+                    #bbdefb calc(100% / 11)
+                );
+        }
+
+        .paper-green-graph {
+            background: #e8f5e8;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 4.5px,
+                    #b8d9b8 4.5px,
+                    #b8d9b8 5.5px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 4.5px,
+                    #b8d9b8 4.5px,
+                    #b8d9b8 5.5px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 0.5px,
+                    #d4e9d4 0.5px,
+                    #d4e9d4 1px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 0.5px,
+                    #d4e9d4 0.5px,
+                    #d4e9d4 1px
+                );
+            background-size: 5px 5px;
+        }
+
+        .sticker-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .sticker-item {
+            width: 100%;
+            aspect-ratio: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            justify-content: center;
+            cursor: grab;
+            background: rgba(255, 107, 53, 0.03);
+            border-radius: 6px;
+            padding: 4px;
             transition: all 0.2s;
             user-select: none;
+            position: relative;
         }
 
-        .emoji-item:hover {
-            transform: scale(1.1);
+        .sticker-item:hover {
+            transform: scale(1.1) rotate(-5deg);
+            background: rgba(255, 107, 53, 0.08);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
         }
 
-        .emoji-item:active {
+        .sticker-item:active {
             cursor: grabbing;
         }
 
-        .emoji-item.dragging {
+        .sticker-item.dragging {
             opacity: 0.5;
         }
 
-        .emoji-symbol {
-            font-size: 1.4rem;
+        .sticker-emoji {
+            font-size: 2.6rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+            transform: scale(1);
         }
 
-        .emoji-label {
-            font-size: 0.6rem;
-            font-weight: 500;
-            color: #555;
+        .sticker-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #666;
             text-align: center;
+            margin-top: 4px;
             line-height: 1.1;
         }
 
-        .chart-area {
+        .add-sticker-item {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: white;
+            border: 2px dashed #d0d0d0;
+            border-radius: 6px;
+            padding: 4px;
+            transition: all 0.2s;
+            user-select: none;
+            position: relative;
+        }
+
+        .add-sticker-item:hover {
+            background: white;
+            border-color: #4a90e2;
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+        }
+
+        .add-icon {
+            font-size: 2rem;
+            color: #999;
+            font-weight: 300;
+        }
+
+        .add-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #666;
+            text-align: center;
+            margin-top: 4px;
+            line-height: 1.1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border: 2px solid #d0d0d0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: 'Merriweather', serif;
+            transition: border-color 0.2s;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .modal-input::placeholder {
+            color: #999;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
             flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            cursor: pointer;
+            font-family: 'Merriweather', serif;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .modal-btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .modal-btn-add {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .modal-btn-add:hover {
+            background: #357abd;
+        }
+
+
+        .chart-area {
+            flex: 0 0 68%;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -269,18 +473,20 @@
 
         .chart-header {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             margin-bottom: 10px;
             padding: 0 20px;
         }
 
         .chart-title {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
             color: #333;
-            flex: 1;
             text-align: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         #chart {
@@ -288,6 +494,69 @@
             position: relative;
             min-height: 0;
             overflow: hidden;
+            background: white;
+            border-radius: 8px;
+        }
+
+        #chart.paper-dotted {
+            background:
+                radial-gradient(circle, #d0d0d0 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: white;
+        }
+
+        #chart.paper-grid {
+            background:
+                linear-gradient(to right, #e8e8e8 1px, transparent 1px),
+                linear-gradient(to bottom, #e8e8e8 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: white;
+        }
+
+        #chart.paper-hearts {
+            background: white;
+            background-image:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent calc(100% / 11 - 1px),
+                    #bbdefb calc(100% / 11 - 1px),
+                    #bbdefb calc(100% / 11)
+                );
+        }
+
+        #chart.paper-green-graph {
+            background: #e8f5e8;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 19px,
+                    #a8d5a8 19px,
+                    #a8d5a8 20px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 19px,
+                    #a8d5a8 19px,
+                    #a8d5a8 20px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 4.5px,
+                    #c5e4c5 4.5px,
+                    #c5e4c5 5px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 4.5px,
+                    #c5e4c5 4.5px,
+                    #c5e4c5 5px
+                );
+            background-size: 5px 5px;
         }
 
         .axis-label {
@@ -297,7 +566,7 @@
         }
 
         .axis text {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             font-size: 0.75rem;
             fill: #666;
         }
@@ -319,9 +588,11 @@
 
         .curve-path {
             fill: none;
-            stroke: #4a90e2;
-            stroke-width: 2.5;
-            filter: drop-shadow(0 1px 3px rgba(74, 144, 226, 0.3));
+            stroke: #ff6b35;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 8, 6;
         }
 
         .data-point {
@@ -345,27 +616,27 @@
         }
 
         .stage-number {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             font-size: 0.75rem;
-            font-weight: 600;
+            font-weight: 700;
             fill: #555;
             text-anchor: middle;
             pointer-events: none;
         }
 
         .vibe-label {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             font-size: 0.8rem;
-            font-weight: 500;
+            font-weight: 700;
             fill: #333;
             text-anchor: middle;
             pointer-events: none;
         }
 
         .subtitle-label {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             font-size: 0.7rem;
-            font-weight: 400;
+            font-weight: 300;
             font-style: italic;
             fill: #666;
             text-anchor: middle;
@@ -378,9 +649,9 @@
         }
 
         .subtitle-input {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Merriweather', serif;
             font-size: 0.7rem;
-            font-weight: 400;
+            font-weight: 300;
             font-style: italic;
             color: #666;
             text-align: center;
@@ -407,15 +678,16 @@
             flex-shrink: 0;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            min-height: 0;
         }
 
         .footnote {
             font-size: 0.75rem;
             color: #888;
-            text-align: center;
+            text-align: left;
             line-height: 1.5;
-            max-width: 95%;
+            flex: 1;
         }
 
         .footnote em {
@@ -428,7 +700,7 @@
         <div class="header">
             <div class="header-left">
                 <h1>Is it all ✨Good Vibes✨ Only?</h1>
-                <h2>Nine Stages in the Ch(art) of Vibe Coding</h2>
+                <h2>The Ch(art) of Vibe Coding</h2>
             </div>
             <div class="header-right">
                 <img src="vizchitra-logo-2025.png" alt="Vizchitra Logo" class="logo">
@@ -436,124 +708,142 @@
         </div>
 
         <div class="main-content">
-            <div class="emoji-panel">
-                <div class="emoji-panel-header">
-                    <h3>Vibes Available</h3>
-                    <div class="instructions">Drag and drop the vibe to a stage</div>
-                </div>
-
-                <div class="emoji-list">
-                    <div class="emoji-item" draggable="true" data-emoji="✨">
-                        <div class="emoji-symbol">✨</div>
-                        <div class="emoji-label">Spark</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🔧">
-                        <div class="emoji-symbol">🔧</div>
-                        <div class="emoji-label">Tinkering</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😱">
-                        <div class="emoji-symbol">😱</div>
-                        <div class="emoji-label">Disbelief</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😤">
-                        <div class="emoji-symbol">😤</div>
-                        <div class="emoji-label">Frustration</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😰">
-                        <div class="emoji-symbol">😰</div>
-                        <div class="emoji-label">Self-doubt</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😞">
-                        <div class="emoji-symbol">😞</div>
-                        <div class="emoji-label">Disillusionment</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🤝">
-                        <div class="emoji-symbol">🤝</div>
-                        <div class="emoji-label">Bargaining</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😌">
-                        <div class="emoji-symbol">😌</div>
-                        <div class="emoji-label">Acceptance</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🔄">
-                        <div class="emoji-symbol">🔄</div>
-                        <div class="emoji-label">Relapse</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🧪">
-                        <div class="emoji-symbol">🧪</div>
-                        <div class="emoji-label">Testing</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😔">
-                        <div class="emoji-symbol">😔</div>
-                        <div class="emoji-label">Regret</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="💰">
-                        <div class="emoji-symbol">💰</div>
-                        <div class="emoji-label">Greed</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😡">
-                        <div class="emoji-symbol">😡</div>
-                        <div class="emoji-label">Anger</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🙅">
-                        <div class="emoji-symbol">🙅</div>
-                        <div class="emoji-label">Denial</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🙏">
-                        <div class="emoji-symbol">🙏</div>
-                        <div class="emoji-label">Humility</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🌟">
-                        <div class="emoji-symbol">🌟</div>
-                        <div class="emoji-label">Fascination</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="😵">
-                        <div class="emoji-symbol">😵</div>
-                        <div class="emoji-label">Confusion</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🏆">
-                        <div class="emoji-symbol">🏆</div>
-                        <div class="emoji-label">Accomplishment</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🧪">
-                        <div class="emoji-symbol">🧪</div>
-                        <div class="emoji-label">Testing</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="💪">
-                        <div class="emoji-symbol">💪</div>
-                        <div class="emoji-label">Self-assurance</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🔥">
-                        <div class="emoji-symbol">🔥</div>
-                        <div class="emoji-label">Obsession</div>
-                    </div>
-                    <div class="emoji-item" draggable="true" data-emoji="🏳️">
-                        <div class="emoji-symbol">🏳️</div>
-                        <div class="emoji-label">Surrender</div>
-                    </div>
-                </div>
-
-                <div class="add-vibe-section">
-                    <h4>Add Vibe</h4>
-                    <input type="text" id="newEmoji" placeholder="Paste emoji" maxlength="2">
-                    <input type="text" id="newVibeName" placeholder="Vibe name">
-                    <button class="add-vibe-btn" onclick="addNewVibe()">Add Vibe</button>
-                </div>
+            <div class="chart-area">
+                <div id="chart" class="paper-plain"></div>
             </div>
 
-            <div class="chart-area">
-                <div class="chart-header">
-                    <div style="width: 250px;"></div>
-                    <div class="chart-title">Plot your own nine vibes</div>
-                    <button class="download-btn" onclick="downloadChart()">Download my Ch(art) of Vibe Coding</button>
+            <div class="right-panel">
+                <div class="panel-section">
+                    <h3>Choose chart background</h3>
+                    <div class="paper-options">
+                        <div class="paper-option paper-plain active" data-paper="plain"></div>
+                        <div class="paper-option paper-dotted" data-paper="dotted"></div>
+                        <div class="paper-option paper-grid" data-paper="grid"></div>
+                        <div class="paper-option paper-hearts" data-paper="hearts"></div>
+                        <div class="paper-option paper-green-graph" data-paper="green-graph"></div>
+                    </div>
                 </div>
-                <div id="chart"></div>
+
+                <div class="panel-section">
+                    <h3>Choose your vibes</h3>
+                    <div class="sticker-list">
+                        <div class="sticker-item" draggable="true" data-emoji="✨">
+                            <div class="sticker-emoji">✨</div>
+                            <div class="sticker-label">Spark</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🔧">
+                            <div class="sticker-emoji">🔧</div>
+                            <div class="sticker-label">Tinkering</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😱">
+                            <div class="sticker-emoji">😱</div>
+                            <div class="sticker-label">Disbelief</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😤">
+                            <div class="sticker-emoji">😤</div>
+                            <div class="sticker-label">Frustration</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😰">
+                            <div class="sticker-emoji">😰</div>
+                            <div class="sticker-label">Self-doubt</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😞">
+                            <div class="sticker-emoji">😞</div>
+                            <div class="sticker-label">Disillusionment</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🤝">
+                            <div class="sticker-emoji">🤝</div>
+                            <div class="sticker-label">Bargaining</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😌">
+                            <div class="sticker-emoji">😌</div>
+                            <div class="sticker-label">Acceptance</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🔄">
+                            <div class="sticker-emoji">🔄</div>
+                            <div class="sticker-label">Relapse</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🧪">
+                            <div class="sticker-emoji">🧪</div>
+                            <div class="sticker-label">Testing</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😔">
+                            <div class="sticker-emoji">😔</div>
+                            <div class="sticker-label">Regret</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="💰">
+                            <div class="sticker-emoji">💰</div>
+                            <div class="sticker-label">Greed</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😡">
+                            <div class="sticker-emoji">😡</div>
+                            <div class="sticker-label">Anger</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🙅">
+                            <div class="sticker-emoji">🙅</div>
+                            <div class="sticker-label">Denial</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🙏">
+                            <div class="sticker-emoji">🙏</div>
+                            <div class="sticker-label">Humility</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🌟">
+                            <div class="sticker-emoji">🌟</div>
+                            <div class="sticker-label">Fascination</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="😵">
+                            <div class="sticker-emoji">😵</div>
+                            <div class="sticker-label">Confusion</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🏆">
+                            <div class="sticker-emoji">🏆</div>
+                            <div class="sticker-label">Accomplishment</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="💪">
+                            <div class="sticker-emoji">💪</div>
+                            <div class="sticker-label">Self-assurance</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🔥">
+                            <div class="sticker-emoji">🔥</div>
+                            <div class="sticker-label">Obsession</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🏳️">
+                            <div class="sticker-emoji">🏳️</div>
+                            <div class="sticker-label">Surrender</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="❤️">
+                            <div class="sticker-emoji">❤️</div>
+                            <div class="sticker-label">Love</div>
+                        </div>
+                        <div class="sticker-item" draggable="true" data-emoji="🌸">
+                            <div class="sticker-emoji">🌸</div>
+                            <div class="sticker-label">Bloom</div>
+                        </div>
+                        <div class="add-sticker-item" onclick="openAddStickerModal()">
+                            <div class="add-icon">+</div>
+                            <div class="add-label">Add custom vibe</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="footer">
             <div class="footnote">
                 This page is entirely vibe-coded. The author did not need to know the Catmull-Rom spline equation (<em>τ=0.5</em>) nor the D3 code (<em>curveCatmullRom.alpha(0.5)</em>).
+            </div>
+            <button class="download-btn" onclick="downloadChart()">Download my Ch(art) of Vibe Coding</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="addStickerModal">
+        <div class="modal-content">
+            <div class="modal-header">Add custom vibe</div>
+            <input type="text" id="modalEmoji" class="modal-input" placeholder="Paste emoji" maxlength="2">
+            <input type="text" id="modalVibeName" class="modal-input" placeholder="Vibe name">
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="closeAddStickerModal()">Cancel</button>
+                <button class="modal-btn modal-btn-add" onclick="addNewSticker()">Add</button>
             </div>
         </div>
     </div>
@@ -594,8 +884,25 @@
             "🏆": "Accomplishment",
             "💪": "Self-assurance",
             "🔥": "Obsession",
-            "🏳️": "Surrender"
+            "🏳️": "Surrender",
+            "❤️": "Love",
+            "🌸": "Bloom",
+            "☀️": "Bright"
         };
+
+        // Paper selection
+        const paperOptions = document.querySelectorAll('.paper-option');
+        const chartElement = document.getElementById('chart');
+
+        paperOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                paperOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+
+                const paperType = option.dataset.paper;
+                chartElement.className = `paper-${paperType}`;
+            });
+        });
 
         // Set up dimensions
         const margin = { top: 30, right: 50, bottom: 60, left: 80 };
@@ -620,18 +927,7 @@
             .domain([0, 10])
             .range([height, 0]);
 
-        // Add subtle grid lines
-        const gridLines = svg.append("g").attr("class", "grid");
-
-        // Horizontal grid lines
-        for (let i = 2; i <= 8; i += 2) {
-            gridLines.append("line")
-                .attr("class", "grid-line")
-                .attr("x1", 0)
-                .attr("x2", width)
-                .attr("y1", yScale(i))
-                .attr("y2", yScale(i));
-        }
+        // Grid lines removed for cleaner look
 
         // Axes
         const xAxis = d3.axisBottom(xScale)
@@ -811,19 +1107,19 @@
         points.append("text")
             .attr("class", "point-emoji")
             .attr("dy", "0.35em")
-            .style("font-size", "3rem")
+            .style("font-size", "3.5rem")
             .text(d => d.emoji);
 
         // Vibe name below emoji
         points.append("text")
             .attr("class", "vibe-label")
-            .attr("dy", 40)
+            .attr("dy", 45)
             .text(d => d.vibe);
 
         // Subtitle below vibe name - create group for text and input
         const subtitleGroup = points.append("g")
             .attr("class", "subtitle-group")
-            .attr("transform", "translate(0, 53)");
+            .attr("transform", "translate(0, 58)");
 
         subtitleGroup.append("text")
             .attr("class", "subtitle-label")
@@ -864,13 +1160,13 @@
                 input.node().select();
             });
 
-        // Emoji drag and drop functionality
-        const emojiItems = document.querySelectorAll('.emoji-item');
+        // Sticker drag and drop functionality
+        const stickerItems = document.querySelectorAll('.sticker-item');
         let draggedEmoji = null;
 
-        emojiItems.forEach(item => {
+        stickerItems.forEach(item => {
             item.addEventListener('dragstart', (e) => {
-                draggedEmoji = item.querySelector('.emoji-symbol').textContent;
+                draggedEmoji = item.querySelector('.sticker-emoji').textContent;
                 item.classList.add('dragging');
             });
 
@@ -939,10 +1235,21 @@
             draggedEmoji = null;
         });
 
-        // Function to add new vibe
-        function addNewVibe() {
-            const emojiInput = document.getElementById('newEmoji');
-            const vibeNameInput = document.getElementById('newVibeName');
+        // Modal functions
+        function openAddStickerModal() {
+            document.getElementById('addStickerModal').classList.add('active');
+        }
+
+        function closeAddStickerModal() {
+            document.getElementById('addStickerModal').classList.remove('active');
+            document.getElementById('modalEmoji').value = '';
+            document.getElementById('modalVibeName').value = '';
+        }
+
+        // Function to add new sticker
+        function addNewSticker() {
+            const emojiInput = document.getElementById('modalEmoji');
+            const vibeNameInput = document.getElementById('modalVibeName');
 
             const emoji = emojiInput.value.trim();
             const vibeName = vibeNameInput.value.trim();
@@ -955,35 +1262,42 @@
             // Add to emoji-to-vibe mapping
             emojiToVibe[emoji] = vibeName;
 
-            // Create new emoji item
-            const emojiList = document.querySelector('.emoji-list');
+            // Create new sticker item
+            const stickerList = document.querySelector('.sticker-list');
+            const addButton = document.querySelector('.add-sticker-item');
 
-            const newEmojiItem = document.createElement('div');
-            newEmojiItem.className = 'emoji-item';
-            newEmojiItem.draggable = true;
-            newEmojiItem.setAttribute('data-emoji', emoji);
-            newEmojiItem.innerHTML = `
-                <div class="emoji-symbol">${emoji}</div>
-                <div class="emoji-label">${vibeName}</div>
+            const newStickerItem = document.createElement('div');
+            newStickerItem.className = 'sticker-item';
+            newStickerItem.draggable = true;
+            newStickerItem.setAttribute('data-emoji', emoji);
+            newStickerItem.innerHTML = `
+                <div class="sticker-emoji">${emoji}</div>
+                <div class="sticker-label">${vibeName}</div>
             `;
 
-            // Append to emoji list
-            emojiList.appendChild(newEmojiItem);
+            // Insert before the add button
+            stickerList.insertBefore(newStickerItem, addButton);
 
             // Add drag event listeners
-            newEmojiItem.addEventListener('dragstart', (e) => {
-                draggedEmoji = newEmojiItem.querySelector('.emoji-symbol').textContent;
-                newEmojiItem.classList.add('dragging');
+            newStickerItem.addEventListener('dragstart', (e) => {
+                draggedEmoji = newStickerItem.querySelector('.sticker-emoji').textContent;
+                newStickerItem.classList.add('dragging');
             });
 
-            newEmojiItem.addEventListener('dragend', (e) => {
-                newEmojiItem.classList.remove('dragging');
+            newStickerItem.addEventListener('dragend', (e) => {
+                newStickerItem.classList.remove('dragging');
             });
 
-            // Clear inputs
-            emojiInput.value = '';
-            vibeNameInput.value = '';
+            // Close modal and clear inputs
+            closeAddStickerModal();
         }
+
+        // Close modal when clicking outside
+        document.getElementById('addStickerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAddStickerModal();
+            }
+        });
 
         // Function to download chart as PNG
         function downloadChart() {
@@ -1005,8 +1319,8 @@
                 if (originalElement) {
                     const computedStyle = window.getComputedStyle(originalElement);
 
-                    // Copy relevant style properties
-                    const stylesToCopy = ['fill', 'stroke', 'stroke-width', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'opacity'];
+                    // Copy relevant style properties including stroke-dasharray
+                    const stylesToCopy = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'opacity'];
                     stylesToCopy.forEach(prop => {
                         const value = computedStyle.getPropertyValue(prop);
                         if (value && value !== 'none') {
@@ -1018,11 +1332,13 @@
                 }
             });
 
-            // Explicitly set curve path to have no fill
+            // Explicitly set curve path to have no fill and preserve dashed style
             const curvePath = svgClone.querySelector('.curve-path');
             if (curvePath) {
                 curvePath.style.fill = 'none';
                 curvePath.setAttribute('fill', 'none');
+                curvePath.style.strokeDasharray = '8, 6';
+                curvePath.setAttribute('stroke-dasharray', '8, 6');
             }
 
             // Add Poppins font definition to the SVG
@@ -1055,11 +1371,125 @@
             const url = URL.createObjectURL(blob);
 
             img.onload = function() {
-                // Fill white background
-                ctx.fillStyle = 'white';
+                // Get current paper background from the chart container
+                const chartBg = window.getComputedStyle(chartContainer);
+                const bgColor = chartBg.backgroundColor;
+                const bgImage = chartBg.backgroundImage;
+                const bgSize = chartBg.backgroundSize;
+                const bgPosition = chartBg.backgroundPosition;
+
+                // Fill with solid background color first
+                ctx.fillStyle = bgColor || 'white';
                 ctx.fillRect(0, 0, svgWidth, svgHeight);
 
-                // Draw SVG image
+                // If there's a background pattern, draw it
+                if (bgImage && bgImage !== 'none') {
+                    // Create a temporary canvas to draw the pattern
+                    const patternCanvas = document.createElement('canvas');
+                    patternCanvas.width = svgWidth;
+                    patternCanvas.height = svgHeight;
+                    const patternCtx = patternCanvas.getContext('2d');
+
+                    // Apply the background color
+                    patternCtx.fillStyle = bgColor || 'white';
+                    patternCtx.fillRect(0, 0, svgWidth, svgHeight);
+
+                    // Parse background size
+                    const sizes = bgSize.split(' ');
+                    const patternWidth = parseFloat(sizes[0]);
+                    const patternHeight = parseFloat(sizes[1] || sizes[0]);
+
+                    // Draw pattern based on the selected paper type
+                    const paperType = chartContainer.className.split('paper-')[1];
+
+                    if (paperType === 'dotted') {
+                        // Draw dotted pattern
+                        for (let x = 0; x < svgWidth; x += patternWidth) {
+                            for (let y = 0; y < svgHeight; y += patternHeight) {
+                                patternCtx.fillStyle = '#d0d0d0';
+                                patternCtx.beginPath();
+                                patternCtx.arc(x, y, 1, 0, Math.PI * 2);
+                                patternCtx.fill();
+                            }
+                        }
+                    } else if (paperType === 'grid') {
+                        // Draw grid pattern
+                        patternCtx.strokeStyle = '#e8e8e8';
+                        patternCtx.lineWidth = 1;
+                        for (let x = 0; x < svgWidth; x += patternWidth) {
+                            patternCtx.beginPath();
+                            patternCtx.moveTo(x, 0);
+                            patternCtx.lineTo(x, svgHeight);
+                            patternCtx.stroke();
+                        }
+                        for (let y = 0; y < svgHeight; y += patternHeight) {
+                            patternCtx.beginPath();
+                            patternCtx.moveTo(0, y);
+                            patternCtx.lineTo(svgWidth, y);
+                            patternCtx.stroke();
+                        }
+                    } else if (paperType === 'hearts') {
+                        // Draw light blue horizontal lines (11 lines)
+                        patternCtx.fillStyle = 'white';
+                        patternCtx.fillRect(0, 0, svgWidth, svgHeight);
+
+                        patternCtx.strokeStyle = '#bbdefb';
+                        patternCtx.lineWidth = 1;
+                        const lineSpacing = svgHeight / 11;
+                        for (let i = 1; i <= 11; i++) {
+                            const y = i * lineSpacing;
+                            patternCtx.beginPath();
+                            patternCtx.moveTo(0, y);
+                            patternCtx.lineTo(svgWidth, y);
+                            patternCtx.stroke();
+                        }
+                    } else if (paperType === 'green-graph') {
+                        // Draw green graph paper
+                        patternCtx.fillStyle = '#e8f5e8';
+                        patternCtx.fillRect(0, 0, svgWidth, svgHeight);
+
+                        // Major grid lines
+                        patternCtx.strokeStyle = '#a8d5a8';
+                        patternCtx.lineWidth = 1;
+                        for (let x = 0; x < svgWidth; x += 20) {
+                            patternCtx.beginPath();
+                            patternCtx.moveTo(x, 0);
+                            patternCtx.lineTo(x, svgHeight);
+                            patternCtx.stroke();
+                        }
+                        for (let y = 0; y < svgHeight; y += 20) {
+                            patternCtx.beginPath();
+                            patternCtx.moveTo(0, y);
+                            patternCtx.lineTo(svgWidth, y);
+                            patternCtx.stroke();
+                        }
+
+                        // Minor grid lines
+                        patternCtx.strokeStyle = '#c5e4c5';
+                        patternCtx.lineWidth = 0.5;
+                        for (let x = 0; x < svgWidth; x += 5) {
+                            if (x % 20 !== 0) {
+                                patternCtx.beginPath();
+                                patternCtx.moveTo(x, 0);
+                                patternCtx.lineTo(x, svgHeight);
+                                patternCtx.stroke();
+                            }
+                        }
+                        for (let y = 0; y < svgHeight; y += 5) {
+                            if (y % 20 !== 0) {
+                                patternCtx.beginPath();
+                                patternCtx.moveTo(0, y);
+                                patternCtx.lineTo(svgWidth, y);
+                                patternCtx.stroke();
+                            }
+                        }
+                    }
+
+                    // Draw the pattern onto main canvas
+                    ctx.drawImage(patternCanvas, 0, 0);
+                }
+
+                // Draw SVG image on top
                 ctx.drawImage(img, 0, 0);
 
                 // Download
